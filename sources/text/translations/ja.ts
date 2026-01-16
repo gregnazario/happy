@@ -436,6 +436,7 @@ export const ja: TranslationStructure = {
             claude: 'Claude',
             codex: 'Codex',
             gemini: 'Gemini',
+            opencode: 'OpenCode',
         },
         model: {
             title: 'モデル',
@@ -470,6 +471,16 @@ export const ja: TranslationStructure = {
             badgeAcceptAllEdits: 'すべての編集を許可',
             badgeBypassAllPermissions: 'すべての権限をバイパス',
             badgePlanMode: 'プランモード',
+        },
+        opencodePermissionMode: {
+            title: 'OPENCODE権限モード',
+            default: 'デフォルト',
+            readOnly: '読み取り専用モード',
+            safeYolo: 'セーフYOLO',
+            yolo: 'YOLO',
+            badgeReadOnly: '読み取り専用モード',
+            badgeSafeYolo: 'セーフYOLO',
+            badgeYolo: 'YOLO',
         },
         context: {
             remaining: ({ percent }: { percent: number }) => `残り ${percent}%`,

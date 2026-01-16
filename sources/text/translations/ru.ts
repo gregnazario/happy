@@ -414,6 +414,7 @@ export const ru: TranslationStructure = {
             claude: 'Claude',
             codex: 'Codex',
             gemini: 'Gemini',
+            opencode: 'OpenCode',
         },
         model: {
             title: 'МОДЕЛЬ',
@@ -448,6 +449,16 @@ export const ru: TranslationStructure = {
             badgeReadOnly: 'Только чтение',
             badgeSafeYolo: 'Безопасный YOLO',
             badgeYolo: 'YOLO',
+        },
+        opencodePermissionMode: {
+            title: 'РЕЖИМ РАЗРЕШЕНИЙ OPENCODE',
+            default: 'По умолчанию',
+            readOnly: 'Только чтение',
+            safeYolo: 'Безопасный авто',
+            yolo: 'Полный авто',
+            badgeReadOnly: 'Только чтение',
+            badgeSafeYolo: 'Безопасный авто',
+            badgeYolo: 'Полный авто',
         },
         context: {
             remaining: ({ percent }: { percent: number }) => `Осталось ${percent}%`,

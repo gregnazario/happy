@@ -433,6 +433,7 @@ export const it: TranslationStructure = {
             claude: 'Claude',
             codex: 'Codex',
             gemini: 'Gemini',
+            opencode: 'OpenCode',
         },
         model: {
             title: 'MODELLO',
@@ -467,6 +468,16 @@ export const it: TranslationStructure = {
             badgeAcceptAllEdits: 'Accetta tutte le modifiche',
             badgeBypassAllPermissions: 'Bypassa tutti i permessi',
             badgePlanMode: 'Modalità piano',
+        },
+        opencodePermissionMode: {
+            title: 'MODALITÀ PERMESSI OPENCODE',
+            default: 'Predefinito',
+            readOnly: 'Modalità sola lettura',
+            safeYolo: 'YOLO sicuro',
+            yolo: 'YOLO',
+            badgeReadOnly: 'Modalità sola lettura',
+            badgeSafeYolo: 'YOLO sicuro',
+            badgeYolo: 'YOLO',
         },
         context: {
             remaining: ({ percent }: { percent: number }) => `${percent}% restante`,

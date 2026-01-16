@@ -917,6 +917,211 @@ export const knownTools = {
             }
             return null;
         }
+    },
+    // OpenCode tools - open source AI coding agent
+    'OpencodeBash': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (opts.tool.description) {
+                return opts.tool.description;
+            }
+            return t('tools.names.terminal');
+        },
+        icon: ICON_TERMINAL,
+        minimal: true,
+        hideDefaultError: true,
+        isMutable: true,
+        input: z.object({
+            command: z.string().describe('The command to execute'),
+            cwd: z.string().optional().describe('Current working directory'),
+            timeout: z.number().optional().describe('Timeout in milliseconds')
+        }).partial().loose(),
+        extractSubtitle: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.command === 'string') {
+                return opts.tool.input.command;
+            }
+            return null;
+        }
+    },
+    'OpencodeEdit': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.file_path === 'string') {
+                const path = resolvePath(opts.tool.input.file_path, opts.metadata);
+                return path;
+            }
+            return t('tools.names.editFile');
+        },
+        icon: ICON_EDIT,
+        isMutable: true,
+        input: z.object({
+            file_path: z.string().describe('The absolute path to the file to modify'),
+            old_string: z.string().describe('The text to replace'),
+            new_string: z.string().describe('The text to replace it with')
+        }).partial().loose()
+    },
+    'OpencodeWrite': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.file_path === 'string') {
+                const path = resolvePath(opts.tool.input.file_path, opts.metadata);
+                return path;
+            }
+            return t('tools.names.writeFile');
+        },
+        icon: ICON_EDIT,
+        isMutable: true,
+        input: z.object({
+            file_path: z.string().describe('The absolute path to the file to write'),
+            content: z.string().describe('The content to write to the file')
+        }).partial().loose()
+    },
+    'OpencodeRead': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.file_path === 'string') {
+                const path = resolvePath(opts.tool.input.file_path, opts.metadata);
+                return path;
+            }
+            return t('tools.names.readFile');
+        },
+        minimal: true,
+        icon: ICON_READ,
+        input: z.object({
+            file_path: z.string().describe('The absolute path to the file to read'),
+            limit: z.number().optional().describe('Number of lines to read'),
+            offset: z.number().optional().describe('Line number to start reading from')
+        }).partial().loose()
+    },
+    'OpencodeGrep': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.pattern === 'string') {
+                return `grep(pattern: ${opts.tool.input.pattern})`;
+            }
+            return 'Search Content';
+        },
+        icon: ICON_READ,
+        minimal: true,
+        input: z.object({
+            pattern: z.string().describe('The regular expression pattern to search for'),
+            path: z.string().optional().describe('File or directory to search in'),
+            glob: z.string().optional().describe('Glob pattern to filter files'),
+            type: z.string().optional().describe('File type to search')
+        }).partial().loose()
+    },
+    'OpencodeGlob': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.pattern === 'string') {
+                return opts.tool.input.pattern;
+            }
+            return t('tools.names.searchFiles');
+        },
+        icon: ICON_SEARCH,
+        minimal: true,
+        input: z.object({
+            pattern: z.string().describe('The glob pattern to match files against'),
+            path: z.string().optional().describe('The directory to search in')
+        }).partial().loose()
+    },
+    'OpencodeList': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.path === 'string') {
+                return resolvePath(opts.tool.input.path, opts.metadata);
+            }
+            return t('tools.names.listFiles');
+        },
+        icon: ICON_SEARCH,
+        minimal: true,
+        input: z.object({
+            path: z.string().describe('The path to list'),
+            pattern: z.string().optional().describe('Glob pattern to filter results')
+        }).partial().loose()
+    },
+    'OpencodePatch': {
+        title: t('tools.names.applyChanges'),
+        icon: ICON_EDIT,
+        minimal: false,
+        hideDefaultError: true,
+        isMutable: true,
+        input: z.object({
+            file_path: z.string().describe('File to patch'),
+            patch: z.string().describe('Patch content to apply')
+        }).partial().loose(),
+        extractSubtitle: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.file_path === 'string') {
+                const path = resolvePath(opts.tool.input.file_path, opts.metadata);
+                return path.split('/').pop() || path;
+            }
+            return null;
+        }
+    },
+    'OpencodeWebfetch': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (typeof opts.tool.input?.url === 'string') {
+                try {
+                    const url = new URL(opts.tool.input.url);
+                    return url.hostname;
+                } catch {
+                    return t('tools.names.fetchUrl');
+                }
+            }
+            return t('tools.names.fetchUrl');
+        },
+        icon: ICON_WEB,
+        minimal: true,
+        input: z.object({
+            url: z.string().describe('The URL to fetch content from'),
+            prompt: z.string().optional().describe('The prompt to run on the fetched content')
+        }).partial().loose()
+    },
+    'OpencodeQuestion': {
+        title: t('tools.names.question'),
+        icon: ICON_QUESTION,
+        minimal: false,
+        noStatus: true,
+        input: z.object({
+            question: z.string().describe('The question to ask the user')
+        }).partial().loose()
+    },
+    'OpencodeTodoWrite': {
+        title: t('tools.names.todoList'),
+        icon: ICON_TODO,
+        noStatus: true,
+        minimal: true,
+        input: z.object({
+            todos: z.array(z.object({
+                content: z.string().describe('The todo item content'),
+                status: z.enum(['pending', 'in_progress', 'completed']).describe('The status of the todo')
+            }).loose()).describe('The updated todo list')
+        }).partial().loose()
+    },
+    'OpencodeTodoRead': {
+        title: t('tools.names.todoList'),
+        icon: ICON_TODO,
+        minimal: true,
+        input: z.object({}).partial().loose()
+    },
+    'OpencodeLsp': {
+        title: 'LSP',
+        icon: ICON_SEARCH,
+        minimal: true,
+        input: z.object({
+            action: z.string().describe('LSP action (definitions, references, hover, etc.)'),
+            file: z.string().describe('File path'),
+            position: z.object({
+                line: z.number(),
+                character: z.number()
+            }).optional()
+        }).partial().loose()
+    },
+    'OpencodeReasoning': {
+        title: (opts: { metadata: Metadata | null, tool: ToolCall }) => {
+            if (opts.tool.input?.title && typeof opts.tool.input.title === 'string') {
+                return opts.tool.input.title;
+            }
+            return t('tools.names.reasoning');
+        },
+        icon: ICON_REASONING,
+        minimal: true,
+        input: z.object({
+            title: z.string().describe('The title of the reasoning')
+        }).partial().loose()
     }
 } satisfies Record<string, {
     title?: string | ((opts: { metadata: Metadata | null, tool: ToolCall }) => string);

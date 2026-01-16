@@ -406,6 +406,7 @@ export const zhHans: TranslationStructure = {
             claude: 'Claude',
             codex: 'Codex',
             gemini: 'Gemini',
+            opencode: 'OpenCode',
         },
         model: {
             title: '模型',
@@ -440,6 +441,16 @@ export const zhHans: TranslationStructure = {
             badgeAcceptAllEdits: '接受所有编辑',
             badgeBypassAllPermissions: '绕过所有权限',
             badgePlanMode: '计划模式',
+        },
+        opencodePermissionMode: {
+            title: 'OPENCODE 权限模式',
+            default: '默认',
+            readOnly: '只读模式',
+            safeYolo: '安全 YOLO',
+            yolo: 'YOLO',
+            badgeReadOnly: '只读模式',
+            badgeSafeYolo: '安全 YOLO',
+            badgeYolo: 'YOLO',
         },
         context: {
             remaining: ({ percent }: { percent: number }) => `剩余 ${percent}%`,

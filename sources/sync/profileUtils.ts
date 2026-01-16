@@ -212,6 +212,46 @@ export AZURE_OPENAI_API_KEY="YOUR_AZURE_API_KEY"
 export AZURE_OPENAI_API_VERSION="2024-02-15-preview"
 export AZURE_OPENAI_DEPLOYMENT_NAME="gpt-5-codex"`,
             };
+        case 'opencode':
+            return {
+                setupGuideUrl: 'https://opencode.ai/docs/',
+                description: 'OpenCode - Open source AI coding agent that supports multiple model providers',
+                environmentVariables: [
+                    {
+                        name: 'OPENCODE_PROVIDER',
+                        expectedValue: 'anthropic',
+                        description: 'Default model provider (anthropic, openai, etc.)',
+                        isSecret: false,
+                    },
+                    {
+                        name: 'OPENCODE_MODEL',
+                        expectedValue: 'claude-sonnet-4-5',
+                        description: 'Default model to use (format: provider/model or just model)',
+                        isSecret: false,
+                    },
+                    {
+                        name: 'ANTHROPIC_API_KEY',
+                        expectedValue: '',
+                        description: 'Anthropic API key (if using Anthropic provider)',
+                        isSecret: true,
+                    },
+                    {
+                        name: 'OPENAI_API_KEY',
+                        expectedValue: '',
+                        description: 'OpenAI API key (if using OpenAI provider)',
+                        isSecret: true,
+                    },
+                ],
+                shellConfigExample: `# Add to ~/.zshrc or ~/.bashrc:
+# OpenCode supports multiple providers - configure the one you want to use
+export OPENCODE_PROVIDER="anthropic"
+export OPENCODE_MODEL="claude-sonnet-4-5"
+export ANTHROPIC_API_KEY="sk-YOUR_ANTHROPIC_API_KEY"
+# Or for OpenAI:
+# export OPENCODE_PROVIDER="openai"
+# export OPENCODE_MODEL="gpt-5.1-codex"
+# export OPENAI_API_KEY="sk-YOUR_OPENAI_API_KEY"`,
+            };
         default:
             return null;
     }
@@ -245,7 +285,7 @@ export const getBuiltInProfile = (id: string): AIBackendProfile | null => {
                 anthropicConfig: {},
                 environmentVariables: [],
                 defaultPermissionMode: 'default',
-                compatibility: { claude: true, codex: false, gemini: false },
+                compatibility: { claude: true, codex: false, gemini: false, opencode: false },
                 isBuiltIn: true,
                 createdAt: Date.now(),
                 updatedAt: Date.now(),
@@ -270,7 +310,7 @@ export const getBuiltInProfile = (id: string): AIBackendProfile | null => {
                     { name: 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC', value: '${DEEPSEEK_CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC:-1}' },
                 ],
                 defaultPermissionMode: 'default',
-                compatibility: { claude: true, codex: false, gemini: false },
+                compatibility: { claude: true, codex: false, gemini: false, opencode: false },
                 isBuiltIn: true,
                 createdAt: Date.now(),
                 updatedAt: Date.now(),
@@ -297,7 +337,7 @@ export const getBuiltInProfile = (id: string): AIBackendProfile | null => {
                     { name: 'ANTHROPIC_DEFAULT_HAIKU_MODEL', value: '${Z_AI_HAIKU_MODEL:-GLM-4.5-Air}' },
                 ],
                 defaultPermissionMode: 'default',
-                compatibility: { claude: true, codex: false, gemini: false },
+                compatibility: { claude: true, codex: false, gemini: false, opencode: false },
                 isBuiltIn: true,
                 createdAt: Date.now(),
                 updatedAt: Date.now(),
@@ -316,7 +356,7 @@ export const getBuiltInProfile = (id: string): AIBackendProfile | null => {
                     { name: 'API_TIMEOUT_MS', value: '600000' },
                     { name: 'CODEX_SMALL_FAST_MODEL', value: 'gpt-5-codex-low' },
                 ],
-                compatibility: { claude: false, codex: true, gemini: false },
+                compatibility: { claude: false, codex: true, gemini: false, opencode: false },
                 isBuiltIn: true,
                 createdAt: Date.now(),
                 updatedAt: Date.now(),
@@ -333,7 +373,25 @@ export const getBuiltInProfile = (id: string): AIBackendProfile | null => {
                     { name: 'OPENAI_API_TIMEOUT_MS', value: '600000' },
                     { name: 'API_TIMEOUT_MS', value: '600000' },
                 ],
-                compatibility: { claude: false, codex: true, gemini: false },
+                compatibility: { claude: false, codex: true, gemini: false, opencode: false },
+                isBuiltIn: true,
+                createdAt: Date.now(),
+                updatedAt: Date.now(),
+                version: '1.0.0',
+            };
+        case 'opencode':
+            // OpenCode profile: Open source AI coding agent supporting multiple providers
+            // Launch with: opencode (uses config from ~/.config/opencode/config.json or env vars)
+            return {
+                id: 'opencode',
+                name: 'OpenCode',
+                environmentVariables: [
+                    { name: 'OPENCODE_PROVIDER', value: '${OPENCODE_PROVIDER:-anthropic}' },
+                    { name: 'OPENCODE_MODEL', value: '${OPENCODE_MODEL:-claude-sonnet-4-5}' },
+                    { name: 'API_TIMEOUT_MS', value: '600000' },
+                ],
+                defaultPermissionMode: 'default',
+                compatibility: { claude: false, codex: false, gemini: false, opencode: true },
                 isBuiltIn: true,
                 createdAt: Date.now(),
                 updatedAt: Date.now(),
@@ -372,6 +430,11 @@ export const DEFAULT_PROFILES = [
     {
         id: 'azure-openai',
         name: 'Azure OpenAI',
+        isBuiltIn: true,
+    },
+    {
+        id: 'opencode',
+        name: 'OpenCode',
         isBuiltIn: true,
     }
 ];

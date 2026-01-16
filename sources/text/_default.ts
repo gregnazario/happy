@@ -403,6 +403,7 @@ export const en = {
             claude: 'Claude',
             codex: 'Codex',
             gemini: 'Gemini',
+            opencode: 'OpenCode',
         },
         model: {
             title: 'MODEL',
@@ -437,6 +438,16 @@ export const en = {
             badgeReadOnly: 'Read Only',
             badgeSafeYolo: 'Safe YOLO',
             badgeYolo: 'YOLO',
+        },
+        opencodePermissionMode: {
+            title: 'OPENCODE PERMISSION MODE',
+            default: 'Default',
+            readOnly: 'Read Only',
+            safeYolo: 'Safe Auto',
+            yolo: 'Full Auto',
+            badgeReadOnly: 'Read Only',
+            badgeSafeYolo: 'Safe Auto',
+            badgeYolo: 'Full Auto',
         },
         context: {
             remaining: ({ percent }: { percent: number }) => `${percent}% left`,

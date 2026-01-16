@@ -27,8 +27,8 @@ export const PermissionFooter: React.FC<PermissionFooterProps> = ({ permission, 
     const [loadingAllEdits, setLoadingAllEdits] = useState(false);
     const [loadingForSession, setLoadingForSession] = useState(false);
     
-    // Check if this is a Codex session - check both metadata.flavor and tool name prefix
-    const isCodex = metadata?.flavor === 'codex' || toolName.startsWith('Codex');
+    // Check if this is a Codex or OpenCode session - check both metadata.flavor and tool name prefix
+    const isCodex = metadata?.flavor === 'codex' || metadata?.flavor === 'opencode' || toolName.startsWith('Codex') || toolName.startsWith('Opencode');
 
     const handleApprove = async () => {
         if (permission.status !== 'pending' || loadingButton !== null || loadingAllEdits || loadingForSession) return;
